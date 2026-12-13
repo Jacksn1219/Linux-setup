@@ -35,7 +35,7 @@ def main():
             if package.manager != current_manager:
                 current_manager = package.manager
                 print(f"  {current_manager}")
-            print(f"    • {package.name}\n")
+            print(f"    • {package.name}")
 
 if __name__ == "__main__":
     main()
