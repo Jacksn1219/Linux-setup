@@ -1,0 +1,17 @@
+name = "{{MODULE_NAME}}"
+
+description = "{{DESCRIPTION}}"
+
+version = "0.1.0"
+
+required = {{REQUIRED}}
+
+deprecated = false
+
+depends = [{{DEPENDS}}]
+
+package_script = "packages.sh"
+
+install_script = "install.sh"
+
+readme = "README.md"

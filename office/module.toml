@@ -1,0 +1,17 @@
+name = "office"
+
+description = "Productivity, communication and document editing applications."
+
+version = "0.1.0"
+
+required = true
+
+deprecated = false
+
+depends = ["base", "security"]
+
+package_script = "packages.sh"
+
+install_script = "install.sh"
+
+readme = "README.md"

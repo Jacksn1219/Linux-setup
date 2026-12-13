@@ -1,0 +1,17 @@
+name = "homelab"
+
+description = "Self-hosted services and infrastructure tooling for local development."
+
+version = "0.1.0"
+
+required = false
+
+deprecated = false
+
+depends = ["base", "security", "development", "virtualization"]
+
+package_script = "packages.sh"
+
+install_script = "install.sh"
+
+readme = "README.md"

@@ -1,0 +1,17 @@
+name = "base"
+
+description = "Core operating system configuration and essential packages."
+
+version = "0.1.0"
+
+required = true
+
+deprecated = false
+
+depends = []
+
+package_script = "packages.sh"
+
+install_script = "install.sh"
+
+readme = "README.md"
