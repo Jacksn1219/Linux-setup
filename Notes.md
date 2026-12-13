@@ -2,6 +2,7 @@
 
 **v0.1**
 Project foundation
+✅ v0.1 - Project foundation [https://github.com/Jacksn1219/Linux-setup/releases/tag/v0]
 
 **v0.2**
 First module
