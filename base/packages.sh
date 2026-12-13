@@ -16,6 +16,11 @@
 # ==========================================================
 
 PACMAN_PACKAGES=(
+    git           # Version control
+    curl          # HTTP client
+
+    # Network utilities
+    wget          # Downloader
 )
 
 AUR_PACKAGES=(
