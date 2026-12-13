@@ -2,62 +2,99 @@
 
 set -euo pipefail
 
-echo "=================================="
-echo " Linux Workstation Module Generator"
-echo "=================================="
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TEMPLATE_DIR="$ROOT_DIR/shared/templates"
+
+echo
+echo "=========================================="
+echo " Linux Workstation - Module Generator"
+echo "=========================================="
 echo
 
 read -rp "Module name: " MODULE_NAME
 
-if [[ -z "$MODULE_NAME" ]]; then
-    echo "Module name cannot be empty."
+# lowercase
+MODULE_NAME=$(echo "$MODULE_NAME" | tr '[:upper:]' '[:lower:]')
+
+# replace spaces with '-'
+MODULE_NAME="${MODULE_NAME// /-}"
+
+# validate
+if [[ ! "$MODULE_NAME" =~ ^[a-z0-9-]+$ ]]; then
+    echo
+    echo "ERROR: Module name may only contain:"
+    echo "  a-z"
+    echo "  0-9"
+    echo "  -"
     exit 1
 fi
 
-if [[ -d "$MODULE_NAME" ]]; then
+MODULE_PATH="$ROOT_DIR/$MODULE_NAME"
+
+if [[ -d "$MODULE_PATH" ]]; then
     echo
-    echo "Module '$MODULE_NAME' already exists."
+    echo "ERROR: Module '$MODULE_NAME' already exists."
     exit 1
 fi
 
 read -rp "Description: " DESCRIPTION
 
-read -rp "Required module? (y/N): " REQUIRED
+read -rp "Required? (y/N): " REQUIRED_INPUT
 
-if [[ "$REQUIRED" =~ ^[Yy]$ ]]; then
+if [[ "$REQUIRED_INPUT" =~ ^[Yy]$ ]]; then
     REQUIRED=true
 else
     REQUIRED=false
 fi
 
-read -rp "Dependencies (comma separated, default: base): " DEPENDS
+read -rp "Dependencies (comma separated) [base]: " DEP_INPUT
 
-if [[ -z "$DEPENDS" ]]; then
-    DEPENDS="base"
+if [[ -z "$DEP_INPUT" ]]; then
+    DEP_INPUT="base"
 fi
+
+# Convert dependency list into TOML array
+DEPENDS=""
+
+IFS=',' read -ra ITEMS <<< "$DEP_INPUT"
+
+for ITEM in "${ITEMS[@]}"; do
+    ITEM="$(echo "$ITEM" | xargs)"
+    DEPENDS+="\"$ITEM\", "
+done
+
+DEPENDS="${DEPENDS%, }"
 
 echo
 echo "Creating module..."
 
-mkdir -p "$MODULE_NAME"/{
-assets,
-configs,
-docs,
-scripts,
-templates
-}
+mkdir -p \
+"$MODULE_PATH"/assets \
+"$MODULE_PATH"/configs \
+"$MODULE_PATH"/docs \
+"$MODULE_PATH"/scripts \
+"$MODULE_PATH"/templates
 
-cp shared/templates/README.md "$MODULE_NAME"/README.md
-cp shared/templates/install.sh "$MODULE_NAME"/install.sh
-cp shared/templates/packages.sh "$MODULE_NAME"/packages.sh
-cp shared/templates/module.toml "$MODULE_NAME"/module.toml
+echo " ✓ Directories"
 
-sed -i "s/{{MODULE_NAME}}/$MODULE_NAME/g" "$MODULE_NAME/module.toml"
-sed -i "s/{{DESCRIPTION}}/$DESCRIPTION/g" "$MODULE_NAME/module.toml"
-sed -i "s/{{REQUIRED}}/$REQUIRED/g" "$MODULE_NAME/module.toml"
-sed -i "s/{{DEPENDS}}/$DEPENDS/g" "$MODULE_NAME/module.toml"
+cp "$TEMPLATE_DIR/README.md" "$MODULE_PATH/"
+cp "$TEMPLATE_DIR/install.sh" "$MODULE_PATH/"
+cp "$TEMPLATE_DIR/packages.sh" "$MODULE_PATH/"
+cp "$TEMPLATE_DIR/module.toml" "$MODULE_PATH/"
 
-sed -i "s/{{MODULE_NAME}}/$MODULE_NAME/g" "$MODULE_NAME/README.md"
+echo " ✓ Templates"
+
+sed -i "s/{{MODULE_NAME}}/$MODULE_NAME/g" "$MODULE_PATH/module.toml"
+sed -i "s/{{DESCRIPTION}}/$DESCRIPTION/g" "$MODULE_PATH/module.toml"
+sed -i "s/{{REQUIRED}}/$REQUIRED/g" "$MODULE_PATH/module.toml"
+sed -i "s/{{DEPENDS}}/$DEPENDS/g" "$MODULE_PATH/module.toml"
+
+sed -i "s/{{MODULE_NAME}}/$MODULE_NAME/g" "$MODULE_PATH/README.md"
+
+echo " ✓ Placeholder replacement"
 
 echo
-echo "Module '$MODULE_NAME' created successfully."
+echo "Module successfully created!"
+echo
+echo "Location:"
+echo "$MODULE_PATH"
