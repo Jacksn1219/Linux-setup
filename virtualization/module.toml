@@ -1,0 +1,17 @@
+name = "virtualization"
+
+description = "Virtual machines, containers and development virtualization tools."
+
+version = "0.1.0"
+
+required = false
+
+deprecated = false
+
+depends = ["base", "security", "development"]
+
+package_script = "packages.sh"
+
+install_script = "install.sh"
+
+readme = "README.md"

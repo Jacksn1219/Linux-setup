@@ -4,16 +4,19 @@ This repository is meant as a ready set installation of Linux ChachyOS inclludin
 
 ## Project structure
 ```
-linux-workstation/
+linux-setup/
 │
 ├── README.md
 ├── LICENSE
 │
 ├── scripts/
-│   ├── install.sh                 # Centrale installer (later)
-│   ├── update.sh                  # Update alle modules (later)
-│   ├── new-module.sh              # Module generator
-│   └── discover-modules.sh        # Zoekt alle module.toml bestanden (later)
+│   ├── install.py
+│   ├── new-module.sh
+│   └── core/
+│       ├── __init__.py
+│       ├── discover.py
+│       ├── validate.py
+│       └── models.py
 │
 ├── shared/
 │   ├── templates/

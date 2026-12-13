@@ -75,6 +75,10 @@ mkdir -p \
 "$MODULE_PATH"/scripts \
 "$MODULE_PATH"/templates
 
+for DIR in assets configs docs scripts templates; do
+    touch "$MODULE_PATH/$DIR/.gitkeep"
+done
+
 echo " ✓ Directories"
 
 cp "$TEMPLATE_DIR/README.md" "$MODULE_PATH/"
@@ -91,7 +95,14 @@ sed -i "s/{{DEPENDS}}/$DEPENDS/g" "$MODULE_PATH/module.toml"
 
 sed -i "s/{{MODULE_NAME}}/$MODULE_NAME/g" "$MODULE_PATH/README.md"
 
+
+
 echo " ✓ Placeholder replacement"
+
+"$ROOT_DIR/scripts/validate-modules.sh"
+
+echo
+echo " ✓ Module structure validated"
 
 echo
 echo "Module successfully created!"

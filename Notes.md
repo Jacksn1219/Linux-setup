@@ -1,0 +1,31 @@
+## v0.x planning
+
+**v0.1**
+Project foundation
+
+**v0.2**
+First module
+
+**v0.3**
+Dependency resolution
+
+**v0.4**
+Installer
+
+**v0.5**
+Verification
+
+**v0.6**
+Better logging
+
+**v0.7**
+Update functionality
+
+**v0.8**
+Module lifecycle
+
+**v0.9**
+Refactor & stabilization
+
+**v1.0**
+Stable
