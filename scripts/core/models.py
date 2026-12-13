@@ -1,6 +1,11 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+@dataclass
+class Package:
+    manager: str
+    name: str
+
 @dataclass(slots=True)
 class Module:
     name: str
@@ -9,4 +14,10 @@ class Module:
     required: bool
     deprecated: bool
     depends: list[str]
+
     path: Path
+
+    package_script: Path
+    install_script: Path
+
+    packages: list[Package]
