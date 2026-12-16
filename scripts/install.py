@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
+from core.dependency import resolve_dependencies
 from core.discover import discover_modules
 from core.validate import validate_modules
-from core.dependency import resolve_dependencies
-from scripts.core.install import install_modules
+from core.install import install_modules
 
 def main():
     root = Path(__file__).resolve().parent.parent
@@ -17,7 +17,8 @@ def main():
 
     print(f"Discovered {len(modules)} modules\n")
     for module in modules:
-        print(f"• {module.name}\n")
+        print(f"• {module.name}")
+    print()
 
     if not validate_modules(root):
         print("Validation failed.")
@@ -27,13 +28,13 @@ def main():
     try:
         modules = resolve_dependencies(modules)
     except RuntimeError as error:
-        print(f"\nDependency resolution failed.\n")
+        print("\nDependency resolution failed.\n")
         print(error)
         return
 
     package_count = sum(len(module.packages) for module in modules)
-
     print(f"\nLoaded {package_count} packages\n")
+
     for module in modules:
         print(module.name)
 
@@ -44,11 +45,11 @@ def main():
                 print(f"  {current_manager}")
             print(f"    • {package.name}")
         print()
-
     print("Execution order\n")
+
     for index, module in enumerate(modules, start=1):
         print(f"{index}. {module.name}")
-
+    print()
     install_modules(modules)
 
 if __name__ == "__main__":

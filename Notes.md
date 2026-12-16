@@ -13,7 +13,7 @@ Dependency resolution
 ✅ v0.3 - Dependency resolution [https://github.com/Jacksn1219/Linux-setup/releases/tag/v0.3]
 
 **v0.4**
-Installer
+Module Installation Framework
 
 **v0.5**
 Verification

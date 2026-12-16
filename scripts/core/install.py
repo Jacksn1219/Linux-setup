@@ -1,10 +1,16 @@
-from scripts.core.package_manager import PackageManager
+#!/usr/bin/env python3
+from __future__ import annotations
+import subprocess
+from core.package_manager import install_packages
 
-def install_modules(modules):
+def install_modules(modules) -> None:
     for module in modules:
         print(f"\nInstalling module: {module.name}")
 
-        for package in module.packages:
-            PackageManager.install_package(package)
+        install_packages(module.packages)
 
-        print(f"Running {module.install_script.name}")
+        if module.install_script:
+            subprocess.run(
+                ["bash", module.install_script],
+                check=True,
+            )
