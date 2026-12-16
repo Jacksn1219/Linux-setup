@@ -14,6 +14,7 @@ Dependency resolution
 
 **v0.4**
 Module Installation Framework
+✅ v0.4 - Module Installation Framework [https://github.com/Jacksn1219/Linux-setup/releases#release-v0.4]
 
 **v0.5**
 Verification
