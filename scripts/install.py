@@ -4,6 +4,7 @@ from pathlib import Path
 from core.discover import discover_modules
 from core.validate import validate_modules
 from core.dependency import resolve_dependencies
+from scripts.core.install import install_modules
 
 def main():
     root = Path(__file__).resolve().parent.parent
@@ -47,6 +48,8 @@ def main():
     print("Execution order\n")
     for index, module in enumerate(modules, start=1):
         print(f"{index}. {module.name}")
+
+    install_modules(modules)
 
 if __name__ == "__main__":
     main()
